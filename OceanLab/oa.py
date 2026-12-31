@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+import math
+
 import numpy as np
 
 def vectoa(Xg,Yg,X,Y,U,V,corrlenx,corrleny,err,b=0):
@@ -59,7 +61,7 @@ def vectoa(Xg,Yg,X,Y,U,V,corrlenx,corrleny,err,b=0):
     #
     t = []
     for ii,jj in zip(pp[0].ravel(),pp[1].ravel()):
-        t.append(np.math.atan2(ii,jj))
+        t.append(math.atan2(ii,jj))
     t = np.array(t)
     t.shape = pp[0].shape
     # t end up to be angles and d2 the distances between every observation point and all the others
@@ -90,7 +92,7 @@ def vectoa(Xg,Yg,X,Y,U,V,corrlenx,corrleny,err,b=0):
     ppc = -np.tile(yc,(n,1)).T+np.tile(y,(nv,1)),-np.tile(xc,(n,1)).T+np.tile(x,(nv,1))
     tc = []
     for ii,jj in zip(ppc[0].ravel(),ppc[1].ravel()):
-        tc.append(np.math.atan2(ii,jj))
+        tc.append(math.atan2(ii,jj))
     tc = np.array(tc)
     tc.shape = ppc[0].shape
     d2=((np.tile(xc,(n,1)).T-np.tile(x,(nv,1)))**2+(np.tile(yc,(n,1)).T-np.tile(y,(nv,1)))**2)
