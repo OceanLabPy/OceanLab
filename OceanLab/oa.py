@@ -3,6 +3,12 @@ import math
 
 import numpy as np
 
+
+def _validate_err(err):
+    if err is None or not 0 <= err < 1:
+        raise ValueError("err must be a fraction (0 <= err < 1), e.g. 0.1 for 10%")
+
+
 def vectoa(Xg,Yg,X,Y,U,V,corrlenx,corrleny,err,b=0):
     '''
     (Adapted from Filipe Fernandes function)
@@ -23,8 +29,10 @@ def vectoa(Xg,Yg,X,Y,U,V,corrlenx,corrleny,err,b=0):
 
         U & V - Arrays of observed east and north components of velocity
 
-        corrlen & err - Correlation length scales (in x and y) and error for a
-                    gaussian streamfunction covariance function (floats)
+        corrlenx & corrleny - Correlation length scales in x and y (floats).
+
+        err - Dimensionless error fraction (0 <= err < 1).
+              For 10%, pass 0.1, not 10.
 
         b - Constant value that forces a correction in the data mean value.
             Unless it is defined, b=0 by default.
@@ -37,7 +45,8 @@ def vectoa(Xg,Yg,X,Y,U,V,corrlenx,corrleny,err,b=0):
               The dimension of the output is always the same of XC & YC
 
    '''
-   # making sure that the input variables aren't changed
+    _validate_err(err)
+    # making sure that the input variables aren't changed
     xc,yc,x,y,u,v=Xg.copy(),Yg.copy(),X.copy(),Y.copy(),U.copy(),V.copy()
 
     corrlen = corrleny
@@ -120,7 +129,8 @@ def scaloa(xc, yc, x, y, t=[], corrlenx=None,corrleny=None, err=None, zc=None):
     corrlen : float
     Correlation length.
     err : float
-    Random error variance (epsilon in the papers).
+    Random error variance (epsilon in the papers), expressed as a
+    dimensionless fraction (0 <= err < 1). For 10%, pass 0.1, not 10.
     Return
     ------
     tp : array
@@ -137,6 +147,7 @@ def scaloa(xc, yc, x, y, t=[], corrlenx=None,corrleny=None, err=None, zc=None):
     first baroclinic Rossby radius for `corrlen` and 0.1 e 0.2 to the sampling
     error.
     """
+    _validate_err(err)
     corrlen = corrleny
     xc = xc*( corrleny*1./corrlenx)
     x = x*(corrleny*1./corrlenx)
